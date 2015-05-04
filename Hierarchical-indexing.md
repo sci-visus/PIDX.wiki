@@ -1,3 +1,3 @@
-# Z indexing
+# Lebesgue space filling curve
+## Bit string and kd-tree
 # Hierarchical ordering
-# Bit string and kd-tree
