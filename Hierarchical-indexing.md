@@ -1,0 +1,2 @@
+# Z indexing
+# Hierarchical ordering
