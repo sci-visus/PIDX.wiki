@@ -1,12 +1,12 @@
 #IDX data format
-IDX is a binary format for storing structured data such as data in a 3D Cartesian grid. IDX uses HZ-order indexing, a hierarchical variant of the Lebesgue space filling curve (Z-order indexing). HZ-order data layout has three key features:
-* It is hierarchical but unlike other hierarchical schemes, no there is no data "pyramid", thus no data replication.
-* In each resolution, its indexing scheme has strong locality.
+IDX is a binary format for storing structured data such as data in a 3D Cartesian grid. A primary use of the format is to store data produced by large-scale scientific simulations, as IDX is I/O friendly and is efficient for multi-resolution data analysis and visualization. Often times different types of data analysis requires the same data to be organized in different data structures to be efficient. IDX is designed to be a common format that best facilitates streaming, progressive, multi-resolution data analysis tasks, while at the same time performs decently at other kinds of data analysis.
+
+A high-dimensional grid consists of samples (or cells), each assigned a high-dimensional index. To convert these indices to 1D indices, IDX uses HZ-order indexing, a hierarchical variant of the Lebesgue space filling curve (also called Z-order indexing). HZ-order data layout has three key properties:
+* It is hierarchical but unlike other hierarchical schemes, there is no data "pyramid", thus no data replication. IDX simply assigns a resolution level to each sample (or cell) and rearranges the samples according to their levels.
+* In each resolution, its indexing scheme has strong locality, which means samples that are close in spatial domain are also close in HZ domain. This is a property of the Z-order indexing scheme.
 * Conversion from Z-order indices to HZ-order indices is very fast, requiring only a simple sequence of bit-string manipulations.
 
-On top of the HZ-order indexing, IDX organizes data in files, each contains multiple blocks of the same size. Users control the number of files and the size of a block. This allows IDX to:
+On top of the HZ-order indexing, IDX organizes data in files, each contains multiple blocks of the same size. The number of files and the size of a block are user-defined parameters. This allows IDX to:
 * Work with grids whose dimensions are not powers of 2.
 * Support region-of-interest data writing.
 * Be flexible in the way data is written and read.
-
-Because of its features, the IDX format lends itself favorably to progressive, streaming data transfer.
