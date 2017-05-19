@@ -53,8 +53,11 @@ The parameters that we use are:
 
 Other general settings that we want to do are **setting the current timestep** 
 (i.e. logical time)using:
+
     PIDX_set_current_time_step(file, ts);
+
 and the current **number of variables** that we want to write, as following:
+
     PIDX_set_variable_count(file, variable_count);
 
 We are now ready to define these variables. A variable in PIDX is defined by:
@@ -62,8 +65,34 @@ We are now ready to define these variables. A variable in PIDX is defined by:
 - a number of bits
 - a typename
 The number of bits is given by the product of number of bits per value 
-(e.g. int = 32bits) and values per sample (e.g. a vector of float with 3 
-components has 3 values per sample)
+(e.g. an _int_ value has 32 bits) and values per sample 
+(e.g. a vector of _float_ with 3 components has 3 values per sample).
+
+With these information we can **create our variables** as following:
+
+    PIDX_variable_create(var_name[var], bpv[var] * vps[var], type_name[var], &variable[var]);
+
+where _variable_ is an array of `PIDX_variable`.
+
+We want to tell to PIDX where this variable's data are in memory in the 
+per-process **local domain**, we do this as following:
+
+    PIDX_variable_write_data_layout(variable[var], local_offset, local_size, data[var], PIDX_row_major);
+
+where _data_ is a _char_ pointer to the data array of the specific variable and the 
+last parameter indicate in which order are the data stored in this array (e.g. row major).
+
+Finally we can tell PIDX to consider this **variable for the parallel write**, 
+we do this using:
+
+    PIDX_append_and_write_variable(file, variable[var]);
+
+For performance improvement PIDX tries to gather data from multiple variables 
+and dump them to disk at once only when the function `PIDX_close(file)` is 
+called.
+
+In some cases could be useful to explicitly control when PIDX has to dump a 
+number of variables on the disk. This can be done using the function `PIDX_flush()`. 
 
 Example source: [idx_write.c](https://github.com/sci-visus/PIDX/blob/master/examples/basic-io/idx_write.c)
 
