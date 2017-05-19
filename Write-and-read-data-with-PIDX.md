@@ -45,11 +45,11 @@ Now it is time to **create the file** using:
     PIDX_file_create(output_file_name, PIDX_MODE_CREATE, p_access, global_size, &file);
 
 The parameters that we use are:
-- file name, the name of the file that we want to create
-- access mode, in this case we create the file
-- p_access, the access configuration that we created earlier
-- global_size, the global domain size as we defined earlier
-- file, the PIDX_file struct that we populate using this API call
+- _output_file_name_, the name of the file that we want to create
+- _file_access_mode_, in this case we create the file
+- _pidx_access_, the access configuration that we defined
+- _global_size_, the global domain size as we defined
+- _file_, the PIDX_file struct that we are creating
 
 Other general settings that we want to do are **setting the current timestep** 
 (i.e. logical time)using:
@@ -62,8 +62,9 @@ and the current **number of variables** that we want to write, as following:
 
 We are now ready to define these variables. A variable in PIDX is defined by:
 - a name
-- a number of bits
-- a typename
+- a number of bits, e.g. 32 for a 32 bit integer variable
+- a typename, e.g. "1*int32"
+
 The number of bits is given by the product of number of bits per value 
 (e.g. an _int_ value has 32 bits) and values per sample 
 (e.g. a vector of _float_ with 3 components has 3 values per sample).
