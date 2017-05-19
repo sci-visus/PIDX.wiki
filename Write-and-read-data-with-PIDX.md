@@ -123,7 +123,7 @@ Now it is time to read the data using:
 
 Also in this case we need to indicate the per-process local box information (i.e. local offset
 and local size) and the array where we want to store the data of this variable.
-When the `PIDX_close(file)` will be called the data of this variable will be copied to
-the our local _data_ array in row major order.
+When the `PIDX_close(file)` will be called the data of this variable will be copied to our 
+local _data_ array in row major order.
 
 Example source: [idx_read.c](https://github.com/sci-visus/PIDX/blob/master/examples/basic-io/idx_read.c)
