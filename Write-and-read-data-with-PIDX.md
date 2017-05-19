@@ -80,10 +80,11 @@ per-process **local domain**, we do this as following:
 
     PIDX_variable_write_data_layout(variable[var], local_offset, local_size, data[var], PIDX_row_major);
 
-where _data_ is a _char_ pointer to the data array of the specific variable and the 
-last parameter indicate in which order are the data stored in this array (e.g. row major).
+where _data_ is a _char_ pointer to the data array (of the specific variable) and the 
+last parameter (`PIDX_row_major`) indicates the order of the data in this array 
+(e.g. row major).
 
-Finally we can tell PIDX to consider this **variable for the parallel write**, 
+Finally we can tell PIDX to submit this **variable for the parallel write**, 
 we do this using:
 
     PIDX_append_and_write_variable(file, variable[var]);
@@ -92,7 +93,7 @@ For performance improvement PIDX tries to gather data from multiple variables
 and dump them to disk at once only when the function `PIDX_close(file)` is 
 called.
 
-In some cases could be useful to explicitly control when PIDX has to dump a 
+In some cases it could be useful to explicitly control when PIDX has to dump a 
 number of variables on the disk. This can be done using the function `PIDX_flush()`. 
 
 Example source: [idx_write.c](https://github.com/sci-visus/PIDX/blob/master/examples/basic-io/idx_write.c)
