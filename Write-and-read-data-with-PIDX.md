@@ -21,6 +21,13 @@ PIDX is an library that uses MPI, as such we need first of all to initialize
 MPI and get the some useful information (e.g. current rank and processors count).
 In this example is performed by the `init_mpi()` function.
 
+If you want to write and read data in PIDX you just need to follow a few simple steps:
+- identify the per-process local domain
+- create a `PIDX_access`, it defines how you want to access the data (serial or parallel)
+- create or access a `PIDX_file`, it defines the dataset
+- define or read one or more `PIDX_variable`
+- write/read the variables 
+
 # How to write
 The data that we want to write from each processor can be considered as a _box_ 
 in the global domain. This _box_ is represented by and _offset_ (i.e. the position 
