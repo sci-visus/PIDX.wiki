@@ -40,6 +40,7 @@ this case in parallel. We can do this as following:
     PIDX_set_mpi_access(p_access, MPI_COMM_WORLD);
 
 Now it is time to **create the file** using:
+
     PIDX_file file;
     PIDX_file_create(output_file_name, PIDX_MODE_CREATE, p_access, global_size, &file);
 
