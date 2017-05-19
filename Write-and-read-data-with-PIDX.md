@@ -100,6 +100,31 @@ Example source: [idx_write.c](https://github.com/sci-visus/PIDX/blob/master/exam
 
 # How to read
 
-Example source: [idx_read.c](https://github.com/sci-visus/PIDX/blob/master/examples/basic-io/idx_read.c)
+To read data written with PIDX we follow the same initialization process to create the 
+`PIDX_access` and `PIDX_file` that we saw in the previous section.
 
-# Some more features
+After the initialization the first step is to know how many variables are in the dataset,
+we can do this using:
+
+    PIDX_get_variable_count(file, &variable_count);
+
+With this information we can try to gather more information about a specific variable, 
+in the following case the variable number _variable_index_:
+
+    PIDX_set_current_variable_index(file, variable_index);
+    PIDX_get_current_variable(file, &variable);
+    PIDX_values_per_datatype(variable->type_name, &values_per_sample, &bits_per_sample);
+
+Using these functions we retrieved alse the type name, the number of values per sample
+and the number of bits per sample.
+
+Now it is time to read the data using:
+
+    PIDX_variable_read_data_layout(variable, local_offset, local_size, data, PIDX_row_major);
+
+Also in this case we need to indicate the per-process local box information (i.e. local offset
+and local size) and the array where we want to store the data of this variable.
+When the `PIDX_close(file)` will be called the data of this variable will be copied to
+the our local _data_ array in row major order.
+
+Example source: [idx_read.c](https://github.com/sci-visus/PIDX/blob/master/examples/basic-io/idx_read.c)
