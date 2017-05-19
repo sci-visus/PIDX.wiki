@@ -1,9 +1,8 @@
 # Introduction
 
-In this example we show how to write data using the PIDX library.
-In this example we consider a global 3D regular grid domain that we will call 
-global domain (g).
-This global domain represents the grid space where all the data are stored.
+In these examples we describe how to write and read data using the PIDX library.
+We consider a global 3D regular grid domain that we will call global domain (g).
+This global domain represents the grid space where all the data resides.
 
 In a parallel environment each core (e.g. MPI rank) owns a portion of the data
 that has to be written on the disk. We refer to this portion of the domain as
